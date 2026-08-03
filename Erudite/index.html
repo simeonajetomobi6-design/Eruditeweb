@@ -1,0 +1,540 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Erudite Tutorial | Master the UTME</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#c3c6d7",
+                        "surface-tint": "#0053db",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "tertiary-container": "#656d84",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#f7f9fb",
+                        "tertiary": "#4d556b",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f7f9fb",
+                        "surface": "#f7f9fb",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#eef0ff",
+                        "inverse-on-surface": "#eff1f3",
+                        "secondary": "#795900",
+                        "on-primary-container": "#eeefff",
+                        "surface-container-high": "#e6e8ea",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "on-surface-variant": "#434655",
+                        "secondary-container": "#ffc329",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-variant": "#e0e3e5",
+                        "tertiary-fixed": "#dae2fd",
+                        "secondary-fixed-dim": "#f9bd22",
+                        "on-tertiary-fixed": "#131b2e",
+                        "inverse-surface": "#2d3133",
+                        "primary-container": "#2563eb",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "on-error-container": "#93000a",
+                        "outline": "#737686",
+                        "on-background": "#191c1e",
+                        "on-secondary-container": "#6f5100",
+                        "on-secondary-fixed-variant": "#5c4300",
+                        "surface-dim": "#d8dadc",
+                        "inverse-primary": "#b4c5ff",
+                        "surface-container": "#eceef0",
+                        "on-secondary-fixed": "#261a00",
+                        "on-primary-fixed": "#00174b",
+                        "primary": "#004ac6",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "secondary-fixed": "#ffdf9f",
+                        "surface-container-low": "#f2f4f6",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "stack-sm": "8px",
+                        "margin-mobile": "20px",
+                        "stack-lg": "32px",
+                        "section-gap": "120px",
+                        "margin-desktop": "64px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "headline-xl": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-sm": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-sm": ["22px", {"lineHeight": "30px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["30px", {"lineHeight": "38px", "fontWeight": "700"}],
+                        "headline-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .diffusion-shadow {
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface/80 backdrop-blur-md sticky top-0 z-50 border-b border-outline-variant/30 shadow-sm">
+<nav class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto h-20">
+<div class="text-headline-sm font-headline-sm font-bold text-primary">Erudite Tutorial</div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-primary border-b-2 border-primary font-bold pb-1 text-label-md font-label-md" href="index.html">Home</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="aboutus.html">About Us</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="joinus.html">Success Stories</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="contactus.html">Contact Us</a>
+</div>
+<div class="flex items-center gap-4">
+<a class="hidden sm:block text-primary font-bold hover:opacity-90 hover:scale-[1.02] transition-all active:scale-95 duration-150 text-label-md font-label-md flex items-center" href="signin.html">Sign In</a>
+<a class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-bold hover:opacity-90 hover:scale-[1.02] transition-all active:scale-95 duration-150 text-label-md font-label-md flex items-center" href="joinus.html">Join Us Now</a>
+</div>
+</nav>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative pt-12 md:pt-24 pb-stack-lg overflow-hidden transition-all duration-1000 opacity-100 translate-y-0">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<div class="z-10">
+<span class="inline-block bg-primary-fixed text-on-primary-fixed px-4 py-1 rounded-full text-label-md font-label-md mb-6">UTME PREP 2024</span>
+<h1 class="text-headline-lg-mobile md:text-headline-xl font-headline-xl text-on-surface mb-6">
+                        Achieve Your Dream <span class="text-primary">UTME Score</span> with 300+ Scorers
+                    </h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant mb-10 max-w-lg">
+                        Expert-led tutorials, specialized curriculum, and personalized mentorship from Nigeria's top-performing students. Your journey to University starts here.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<a class="bg-secondary-container text-on-secondary-container px-8 py-4 rounded-xl font-bold flex items-center justify-center gap-2 hover:opacity-90 hover:scale-[1.02] transition-all" href="joinus.html">
+                            Enroll Now
+                            <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<button class="border-2 border-primary text-primary px-8 py-4 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-primary-fixed transition-all">
+                            View Curriculum
+                        </button>
+</div>
+</div>
+<div class="relative">
+<!-- Bento Grid Style Hero Image Layout -->
+<div class="grid grid-cols-12 grid-rows-12 gap-4 h-[500px]">
+<div class="col-span-8 row-span-8 rounded-3xl overflow-hidden diffusion-shadow relative group">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A portrait of a confident Nigerian student smiling warmly, wearing casual academic attire, holding a notebook, in a bright modern educational setting with soft sunlight and a clean Scholastic Blue color scheme. High-quality professional photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfM6eKnxyJqZoOSQEErXFdcZ_AiyEvXX3O6ZIGTLpEgBbAZZQAN1osQPgUMYq-adG715tZG5r_gusJyuJUPSEmAs1sJ0SfMCwqU2ERSyIM8cMF_1G4jhIJqPoSjAHw3n8UGkyroIES5nwwuWS_FgyccWqkzXHBPZk17wo4WB9LMFOoBwkERM1Sf98aensMfuCh7aaE6WDeE4pkoZ0R9UjsSBTkjqp3t8UpvLeZwJLGFNujUlbw_MfN">
+<div class="absolute bottom-4 left-4 glass-card p-4 rounded-xl">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+<span class="text-label-md font-label-md text-on-surface">300+ Active Tutors</span>
+</div>
+</div>
+</div>
+<div class="col-span-4 row-span-5 col-start-9 rounded-3xl overflow-hidden diffusion-shadow">
+<img class="w-full h-full object-cover" data-alt="A close-up of a digital tablet showing a complex calculus problem being solved with a stylus. The screen is clear, vibrant, and reflects a professional educational app interface with primary blue and gold accents. Modern and clean aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBW6SVS604boC5ADlIujLe0FvVDNrLS1dqtWnT6RbMKO_k6ggQyzHKS5nwb2P4lHHj_6Jq-BPiuT08uE0VxYtngKJv9WKpLtx5d4MVl_wCJIXZiraDwR1c1n3NrRdEDAAYb-2Homs0ztfpmQweHDW9APmV20O4w2FlF_8D-NIv657-kavPXHAVrMbihKD-zoQowHE91QYS7C-_nn0PGMU5UCMtcCh5RCHW3We4J1pcGzQjOmNbsNDks">
+</div>
+<div class="col-span-4 row-span-7 col-start-9 row-start-6 rounded-3xl bg-primary flex flex-col justify-center p-6 text-on-primary">
+<span class="text-headline-md font-headline-md block">364</span>
+<span class="text-label-md font-label-md">Highest Score</span>
+</div>
+<div class="col-span-8 row-span-4 row-start-9 bg-secondary-container rounded-3xl p-6 flex items-center justify-between">
+<div>
+<p class="text-on-secondary-container font-bold text-headline-sm font-headline-sm">Join the Elite</p>
+<p class="text-on-secondary-container/80 text-body-sm font-body-sm">Start your transformation today</p>
+</div>
+<div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-primary" data-icon="school">school</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Section -->
+<section class="py-stack-lg bg-surface-container-low transition-all duration-1000 opacity-100 translate-y-0">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+<div class="text-center p-6 rounded-2xl bg-white diffusion-shadow card-hover transition-all">
+<h3 class="text-headline-lg font-headline-lg text-primary mb-1">870</h3>
+<p class="text-label-md font-label-md text-on-surface-variant">Expert Tutors</p>
+</div>
+<div class="text-center p-6 rounded-2xl bg-white diffusion-shadow card-hover transition-all">
+<h3 class="text-headline-lg font-headline-lg text-primary mb-1">20k+</h3>
+<p class="text-label-md font-label-md text-on-surface-variant">Hours Tutored</p>
+</div>
+<div class="text-center p-6 rounded-2xl bg-white diffusion-shadow card-hover transition-all">
+<h3 class="text-headline-lg font-headline-lg text-primary mb-1">298</h3>
+<p class="text-label-md font-label-md text-on-surface-variant">Success Stories</p>
+</div>
+<div class="text-center p-6 rounded-2xl bg-white diffusion-shadow card-hover transition-all">
+<h3 class="text-headline-lg font-headline-lg text-primary mb-1">72,920</h3>
+<p class="text-label-md font-label-md text-on-surface-variant">Active Students</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Why Choose Us -->
+<section class="py-section-gap transition-all duration-1000 opacity-100 translate-y-0">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center">
+<span class="text-secondary font-bold text-label-md font-label-md tracking-widest uppercase">Expert Guidance</span>
+<h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-on-surface mt-4 mb-16">Benefits of Online Tutoring Services With Us</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Feature 1 -->
+<div class="p-8 rounded-3xl bg-white diffusion-shadow card-hover transition-all text-left">
+<div class="w-14 h-14 bg-primary-fixed rounded-2xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="person_search">person_search</span>
+</div>
+<h4 class="text-headline-sm font-headline-sm text-on-surface mb-3">300+ Scorers</h4>
+<p class="text-body-md font-body-md text-on-surface-variant">Learn directly from tutors who achieved top percentiles in their own exams.</p>
+</div>
+<!-- Feature 2 -->
+<div class="p-8 rounded-3xl bg-white diffusion-shadow card-hover transition-all text-left">
+<div class="w-14 h-14 bg-secondary-fixed rounded-2xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="schedule">schedule</span>
+</div>
+<h4 class="text-headline-sm font-headline-sm text-on-surface mb-3">24/7 Support</h4>
+<p class="text-body-md font-body-md text-on-surface-variant">Access recorded lectures and live tutor support whenever you need it most.</p>
+</div>
+<!-- Feature 3 -->
+<div class="p-8 rounded-3xl bg-white diffusion-shadow card-hover transition-all text-left border-2 border-primary-container">
+<div class="w-14 h-14 bg-primary rounded-2xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-white text-3xl" data-icon="edit_note">edit_note</span>
+</div>
+<h4 class="text-headline-sm font-headline-sm text-on-surface mb-3">Smart Whiteboard</h4>
+<p class="text-body-md font-body-md text-on-surface-variant">Interactive learning environment designed for complex problem-solving.</p>
+</div>
+<!-- Feature 4 -->
+<div class="p-8 rounded-3xl bg-white diffusion-shadow card-hover transition-all text-left">
+<div class="w-14 h-14 bg-tertiary-fixed rounded-2xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-tertiary text-3xl" data-icon="payments">payments</span>
+</div>
+<h4 class="text-headline-sm font-headline-sm text-on-surface mb-3">Flexible Fees</h4>
+<p class="text-body-md font-body-md text-on-surface-variant">Quality education shouldn't break the bank. Choose a plan that fits you.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Section: Personalized Professional -->
+<section class="py-section-gap overflow-hidden transition-all duration-1000 opacity-100 translate-y-0">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex flex-col lg:flex-row items-center gap-24">
+<div class="w-full lg:w-1/2 relative">
+<div class="aspect-square rounded-[40px] overflow-hidden diffusion-shadow relative z-10 border-8 border-white">
+<img class="w-full h-full object-cover" data-alt="A bright and optimistic image of a female student with headphones on, focusing on a laptop screen with a cheerful expression. The background is a clean, modern home office with soft blue and yellow geometric patterns. Scholastic professional branding vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzVIivPdr__yyOj_VmN3ZSZyfRyVMYMcDqEo4qoLg6xenW4xw1Sl845QGQ08VGROQiQntRzB1i03ZUUjE1Nmraib7K65HAbXE8R6rI_C6pfBB_Y9-jg2GbYXjPx7MnBW4wRxZERcps3omBnIRCRLOl7k4byKWk3hZGAmT2rA4ZUTzpsVpjH0wmI1jqTgpjtSgfgeBOVCfugzVlBnFCalb9BY7AMrjU9gKCBK-o7AE9a7PqrYNAczSU">
+</div>
+<!-- Decorative elements -->
+<div class="absolute -top-12 -left-12 w-48 h-48 bg-secondary-fixed-dim/20 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-12 -right-12 w-64 h-64 bg-primary-fixed/30 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-8 -left-8 glass-card p-6 rounded-2xl shadow-xl z-20 flex items-center gap-4">
+<div class="w-12 h-12 bg-green-100 text-green-700 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Curriculum Sync</p>
+<p class="text-body-sm text-on-surface-variant">Always up to date</p>
+</div>
+</div>
+</div>
+<div class="w-full lg:w-1/2">
+<span class="text-primary font-bold text-label-md font-label-md tracking-widest uppercase">Personalized Learning</span>
+<h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-on-surface mt-4 mb-6">Personalized Professional Online Tutor on Your Schedule</h2>
+<p class="text-body-lg font-body-lg text-on-surface-variant mb-8 leading-relaxed">
+                            Every student is unique. Our platform matches you with a tutor who complements your learning style, focusing on your weak areas while strengthening your best subjects.
+                        </p>
+<ul class="space-y-4 mb-10">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-1" data-icon="verified">verified</span>
+<span class="text-body-md text-on-surface">Customized study plans based on diagnostic tests</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-1" data-icon="verified">verified</span>
+<span class="text-body-md text-on-surface">Flexible booking for 1-on-1 intensive sessions</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-1" data-icon="verified">verified</span>
+<span class="text-body-md text-on-surface">Real-time progress tracking and performance analytics</span>
+</li>
+</ul>
+<a class="bg-primary text-on-primary px-10 py-4 rounded-xl font-bold hover:opacity-90 hover:scale-[1.05] transition-all" href="joinus.html">Get Started Today</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Success Stories -->
+<section class="py-section-gap bg-on-tertiary-fixed text-tertiary-fixed transition-all duration-1000 opacity-100 translate-y-0">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+<div>
+<span class="text-secondary-fixed font-bold text-label-md font-label-md tracking-widest uppercase">Proof of Excellence</span>
+<h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-surface-container-lowest mt-4">What Our Students Say About Us</h2>
+</div>
+<div class="flex gap-4">
+<button class="w-12 h-12 border border-tertiary-fixed/30 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-12 h-12 border border-tertiary-fixed/30 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Testimonial 1 -->
+<div class="bg-on-tertiary-fixed-variant p-8 rounded-3xl relative">
+<span class="material-symbols-outlined text-secondary-fixed text-4xl opacity-50 absolute top-8 right-8" data-icon="format_quote">format_quote</span>
+<p class="text-body-lg font-body-lg text-tertiary-fixed mb-8 italic">
+                            "Erudite changed my approach to Physics. I went from struggling with basic concepts to scoring 92 in the subject. My total score was 342!"
+                        </p>
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-full overflow-hidden border-2 border-secondary-fixed">
+<img class="w-full h-full object-cover" data-alt="Close-up headshot of a young male student looking confident and proud. He has a warm smile and is set against a blurred academic library background. High contrast, warm lighting, professional portrait." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7tL04Joaq6IU955rQ-2M_6h196g0jGIFa7ZjFsuwiZ_xg_FZPoVG12E9rlUGh7o9cRQTQMOvnrWZrhI8Upfjq8V4TGO60ETVIdatT550uGFCCxHpHmq_T1gzgwCGp-lQf2ZcBUd_QMAhn99uD1g1BqFlkkGO5TV9QboKj2RasSDNVTAGkDqqDyVyvRpMR3hAd2fgIiN-aIxvs9kmxqVAVlv4Tn56C-LXkveXFg56ftDmkWoyU4paD">
+</div>
+<div>
+<h5 class="text-surface-container-lowest font-bold">Chidi Okafor</h5>
+<p class="text-body-sm text-tertiary-fixed/70">UTME Score: 342</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="bg-on-tertiary-fixed-variant p-8 rounded-3xl relative">
+<span class="material-symbols-outlined text-secondary-fixed text-4xl opacity-50 absolute top-8 right-8" data-icon="format_quote">format_quote</span>
+<p class="text-body-lg font-body-lg text-tertiary-fixed mb-8 italic">
+                            "The tutors are amazing. They don't just teach for the exam; they make you understand the 'why'. Highly recommended for serious students."
+                        </p>
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-full overflow-hidden border-2 border-secondary-fixed">
+<img class="w-full h-full object-cover" data-alt="Close-up headshot of a young female student with a bright, intelligent gaze. She is wearing a modern blazer, suggesting an academic focus. Professional soft-box lighting, clean white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkEinRkq275uL7dCplZminEXWsDBGGaXK4ZmbWNuS7IAUTkno2wSm0AmWnW2FeRMTHLcJlYWkrbirrM8guLyzM81mekdDJTJNOvY64hK2QsuGOh54BqPLK0S2qncfN-6DXPuEem6BffE-8Uy4lbO1n53ukwLQT_pVw11TLq8_0sCKfg-fjQ1xo5lYh_WEekSYeQYXaYid39OEsw6IJ2QLwLYIBV1FB6uGKm5pNg8m6o4e-jocS43LQ">
+</div>
+<div>
+<h5 class="text-surface-container-lowest font-bold">Fatima Yusuf</h5>
+<p class="text-body-sm text-tertiary-fixed/70">UTME Score: 318</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 3 -->
+<div class="bg-on-tertiary-fixed-variant p-8 rounded-3xl relative">
+<span class="material-symbols-outlined text-secondary-fixed text-4xl opacity-50 absolute top-8 right-8" data-icon="format_quote">format_quote</span>
+<p class="text-body-lg font-body-lg text-tertiary-fixed mb-8 italic">
+                            "The mock exams were almost identical to the actual CBT interface. I felt zero pressure on the D-day thanks to Erudite's prep."
+                        </p>
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-full overflow-hidden border-2 border-secondary-fixed">
+<img class="w-full h-full object-cover" data-alt="Headshot of a happy male student with glasses, smiling widely. He looks energetic and successful. Bright outdoor academic campus background, natural lighting, high resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6geEogztSnBM5QJS2kdyVm2caLRpZJvPSmOEBcvuNpmMCzNOOwduWNu8pRDsDHT2l8pxveQ4fI24wm7WFAQXdScuFjuEFOj1czscPo76fnhojYCSFQCR25Suj8SjGDn1_hid74qBaBopja59wIt6mze82_Ih4TUHNqP3F7sh-wiPsC-SXDT8nzD8mV6KvZpZ_hhOjbaYa2Hwur5PGrYezIDmp0U6yTpUjvyKQIfUnjyd0DirbVZ_7">
+</div>
+<div>
+<h5 class="text-surface-container-lowest font-bold">Adebayo Tunde</h5>
+<p class="text-body-sm text-tertiary-fixed/70">UTME Score: 335</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Subject Grid -->
+<section class="py-section-gap transition-all duration-1000 opacity-100 translate-y-0">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-16">
+<h2 class="text-headline-lg font-headline-lg text-on-surface">Find Online Tutor in Any Subject</h2>
+<p class="text-body-lg text-on-surface-variant mt-4">We cover the entire UTME syllabus with specialized focus on high-weightage topics.</p>
+</div>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="p-6 bg-white rounded-2xl diffusion-shadow card-hover flex items-center gap-4 group cursor-pointer transition-all">
+<div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="calculate">calculate</span>
+</div>
+<span class="font-bold text-on-surface">Mathematics</span>
+</div>
+<div class="p-6 bg-white rounded-2xl diffusion-shadow card-hover flex items-center gap-4 group cursor-pointer transition-all">
+<div class="w-12 h-12 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center group-hover:bg-purple-600 group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="biotech">biotech</span>
+</div>
+<span class="font-bold text-on-surface">Biology</span>
+</div>
+<div class="p-6 bg-white rounded-2xl diffusion-shadow card-hover flex items-center gap-4 group cursor-pointer transition-all">
+<div class="w-12 h-12 bg-orange-50 text-orange-600 rounded-xl flex items-center justify-center group-hover:bg-orange-600 group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="science">science</span>
+</div>
+<span class="font-bold text-on-surface">Physics</span>
+</div>
+<div class="p-6 bg-white rounded-2xl diffusion-shadow card-hover flex items-center gap-4 group cursor-pointer transition-all">
+<div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+</div>
+<span class="font-bold text-on-surface">Use of English</span>
+</div>
+<div class="p-6 bg-white rounded-2xl diffusion-shadow card-hover flex items-center gap-4 group cursor-pointer transition-all">
+<div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="lab_research">lab_research</span>
+</div>
+<span class="font-bold text-on-surface">Chemistry</span>
+</div>
+<div class="p-6 bg-white rounded-2xl diffusion-shadow card-hover flex items-center gap-4 group cursor-pointer transition-all">
+<div class="w-12 h-12 bg-cyan-50 text-cyan-600 rounded-xl flex items-center justify-center group-hover:bg-cyan-600 group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="public">public</span>
+</div>
+<span class="font-bold text-on-surface">Geography</span>
+</div>
+<div class="p-6 bg-white rounded-2xl diffusion-shadow card-hover flex items-center gap-4 group cursor-pointer transition-all">
+<div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center group-hover:bg-amber-600 group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+</div>
+<span class="font-bold text-on-surface">History</span>
+</div>
+<div class="p-6 bg-white rounded-2xl diffusion-shadow card-hover flex items-center gap-4 group cursor-pointer transition-all border-2 border-dashed border-outline-variant">
+<div class="w-12 h-12 bg-surface-variant rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+</div>
+<span class="font-bold text-on-surface">See all 24 subjects</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-section-gap relative transition-all duration-1000 opacity-100 translate-y-0">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="bg-primary rounded-[48px] p-12 md:p-24 overflow-hidden relative text-center">
+<!-- Background blobs -->
+<div class="absolute -top-12 -left-12 w-64 h-64 bg-primary-container rounded-full blur-3xl opacity-50"></div>
+<div class="absolute -bottom-12 -right-12 w-64 h-64 bg-on-primary-container rounded-full blur-3xl opacity-30"></div>
+<div class="relative z-10">
+<h2 class="text-headline-lg-mobile md:text-headline-xl font-headline-xl text-on-primary mb-8 max-w-2xl mx-auto">
+                            Ready to Claim Your Spot in the 300+ Club?
+                        </h2>
+<p class="text-body-lg font-body-lg text-primary-fixed mb-12 max-w-xl mx-auto">
+                            Registration for the 2024 intensive bootcamp is now open. Don't leave your academic future to chance.
+                        </p>
+<div class="flex flex-col sm:flex-row gap-6 justify-center">
+<a class="bg-secondary-container text-on-secondary-container px-12 py-5 rounded-2xl font-bold text-lg hover:scale-105 transition-transform shadow-2xl" href="joinus.html">
+                                Join Us Now
+</a>
+<button class="bg-white/10 backdrop-blur-md text-on-primary border border-white/20 px-12 py-5 rounded-2xl font-bold text-lg hover:bg-white/20 transition-all">
+                                Download Syllabus
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-on-tertiary-fixed py-stack-lg border-t border-white/5">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex flex-col md:flex-row justify-between items-start gap-12 mb-16">
+<div class="max-w-sm">
+<div class="text-headline-sm font-headline-sm text-surface-container-lowest mb-6">Erudite Tutorial</div>
+<p class="text-body-md text-tertiary-fixed/60 mb-8">
+                        The premier UTME preparation center in Nigeria. We combine traditional academic rigor with modern digital learning tools to ensure your success.
+                    </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-tertiary-fixed hover:text-secondary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="facebook">qr_code_2</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-tertiary-fixed hover:text-secondary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-tertiary-fixed hover:text-secondary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="videocam">videocam</span>
+</a>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-12">
+<div>
+<h6 class="text-surface-container-lowest font-bold mb-6">Platform</h6>
+<ul class="space-y-4 text-body-sm text-tertiary-fixed/80">
+<li class=""><a class="hover:text-secondary-fixed transition-colors" href="#">How it works</a></li>
+<li class=""><a class="hover:text-secondary-fixed transition-colors" href="#">Tutors</a></li>
+<li class=""><a class="hover:text-secondary-fixed transition-colors" href="#">Pricing</a></li>
+<li class=""><a class="hover:text-secondary-fixed transition-colors" href="#">Mobile App</a></li>
+</ul>
+</div>
+<div>
+<h6 class="text-surface-container-lowest font-bold mb-6">Support</h6>
+<ul class="space-y-4 text-body-sm text-tertiary-fixed/80">
+<li class=""><a class="hover:text-secondary-fixed transition-colors" href="#">FAQ</a></li>
+<li class=""><a class="hover:text-secondary-fixed transition-colors" href="#">Help Center</a></li>
+<li class=""><a class="hover:text-secondary-fixed transition-colors" href="#">Contact</a></li>
+<li class=""><a class="hover:text-secondary-fixed transition-colors" href="#">Privacy</a></li>
+</ul>
+</div>
+<div class="col-span-2 sm:col-span-1">
+<h6 class="text-surface-container-lowest font-bold mb-6">Newsletter</h6>
+<p class="text-body-sm text-tertiary-fixed/60 mb-4">Get the latest prep tips and updates.</p>
+<div class="flex">
+<input class="bg-white/5 border border-white/10 rounded-l-lg px-4 py-2 text-white text-body-sm focus:outline-none focus:ring-1 focus:ring-secondary-fixed w-full" placeholder="Email address" type="email">
+<button class="bg-secondary-fixed text-on-secondary-fixed px-4 py-2 rounded-r-lg font-bold">Go</button>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-body-sm text-tertiary-fixed/40">© 2024 Erudite Tutorial. Empowering UTME Excellence.</p>
+<div class="flex gap-6">
+<a class="text-label-md text-tertiary-fixed/40 hover:text-tertiary-fixed transition-colors" href="#">Privacy Policy</a>
+<a class="text-label-md text-tertiary-fixed/40 hover:text-tertiary-fixed transition-colors" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Simple scroll reveal interaction
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+            observer.observe(section);
+        });
+    </script>
+
+
+</body></html>
